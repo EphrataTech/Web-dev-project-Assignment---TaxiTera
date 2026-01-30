@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - TaxiTera</title>
+    <link rel="icon" href="../client/public/taxilogo.png">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-bg">
+            <img src="../client/public/addisababa.png" alt="Addis Ababa">
+            <div class="form-overlay"></div>
+        </div>
+        
+        <div class="form-card">
+            <div class="form-header">
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    <span class="badge-text">Welcome Back</span>
+                </div>
+                <h1 class="form-title">Sign In</h1>
+                <p class="form-subtitle">Access your TaxiTera account</p>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" placeholder="Enter your password" required>
+                </div>
+                <div id="errorMessage" class="form-error" style="display: none;"></div>
+                <button type="submit" class="form-submit" id="submitBtn">Sign In</button>
+            </form>
+
+            <div class="form-footer">
+                <p>
+                    New here? <a href="register.html">Create an account</a>
+                </p>
+                <p style="margin-top: 0.5rem;">
+                    <a href="reset-password.html">Forgot your password?</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submitBtn');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Signing in...';
+            errorMessage.style.display = 'none';
+            
+            // Simulate login (replace with actual API call)
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Sign In';
+                // For demo purposes, redirect to dashboard
+                // window.location.href = 'dashboard.html';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
+
